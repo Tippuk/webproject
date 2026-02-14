@@ -1,0 +1,15 @@
+﻿# Ignore dependencies
+**/node_modules/
+
+# Ignore build outputs
+**/dist/
+**/build/
+**/.vite/
+
+# Ignore Git internals
+.git/
+
+# Ignore large/generated data
+**/*.db
+**/data/
+backend/dist/

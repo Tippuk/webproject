@@ -1,0 +1,33 @@
+# Development: frontend (HMR) + backend, volumes for live reload
+services:
+  backend:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_PATH=/app/data/expenses.db
+    volumes:
+      - ./backend:/app
+      - backend-node-modules:/app/node_modules
+      - backend-data:/app/data
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://backend:3000
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+
+volumes:
+  backend-node-modules:
+  frontend-node-modules:
+  backend-data:
